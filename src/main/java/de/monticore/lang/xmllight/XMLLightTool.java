@@ -20,7 +20,6 @@ import org.apache.commons.cli.*;
 import org.apache.commons.lang3.StringUtils;
 
 import java.io.File;
-import java.io.IOException;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.Optional;
@@ -131,7 +130,7 @@ public class XMLLightTool extends XMLLightToolTOP{
     try {
       Path model = Paths.get(path.trim());
       xmlDoc = parser.parse(model.toAbsolutePath().toString());
-    } catch (IOException | NullPointerException e) {
+    } catch (NullPointerException e) {
       Log.error("0xA7113 Input file '" + path + "' not found.");
     }
 
